@@ -22,7 +22,7 @@ const Formpage = () => {
     e.preventDefault()
 
     // 1. Validate all required fields
-    for (const [key, value] of Object.entries(input)) {
+    for (const [_, value] of Object.entries(input)) {
       if (!value.trim()) {
         toast.error('Please fill all required fields')
         return
