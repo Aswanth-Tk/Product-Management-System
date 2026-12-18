@@ -11,9 +11,11 @@ import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import { IoIosSearch } from "react-icons/io";
 import { getProducts } from '../api/products/GetProductsApi';
+import { useAuth } from '../../context/AuthContext'
 // import { getProducts } from '../api/GetProductsAPi';
 
 const Tables = () => {
+  const { user, loading } = useAuth();
   const navigate = useNavigate();
   const [products, setProducts] = useState([])
   useEffect(() => {
@@ -56,7 +58,13 @@ const Tables = () => {
       <Navbar expand="lg" className="navbar">
         <Container className='navcontainer'>
           <Navbar.Brand className='navtitle ' > <b>MANAGE PRODUCTS</b>  </Navbar.Brand>
+          {!loading && user?.role === "admin" && (
+              <Link to="/users" className="me-3">
+                Users
+              </Link>
+            )}
           <Nav className='navinput ' >
+            
             <IoIosSearch className='searchicon ' />
             <input
               type="search"
@@ -73,47 +81,13 @@ const Tables = () => {
         </Container>
       </Navbar>
 
-
-
-      {/* <TableContainer component={Paper}>
-        <Table sx={{ minWidth: 650, width:700 }} size="small" aria-label="a dense table">
-          <TableHead>
-            <TableRow>
-              <TableCell style={{ textAlign: "center" }}> <b>ID</b></TableCell>
-              <TableCell style={{ paddingLeft: "50px" }} align="left"> <b>Product</b></TableCell>
-              <TableCell align="left"> <b>Category</b></TableCell>
-              <TableCell align="left"> <b>Price</b></TableCell>
-            </TableRow>
-          </TableHead>
-
-          {
-            products.map((product) => {
-              return (
-                <TableBody className='tablebody'>
-
-                  <TableRow className='tablerow'>
-                    <TableCell
-                    onClick={()=>handleProductClick(product._id)}
-                    style={{ textAlign: "left", width:"200px", color:'green', cursor:'pointer' }} component="th" scope="row">
-                      {product._id}
-                    </TableCell>
-                    <TableCell
-                    style={{ paddingLeft: "50px" }} align="left">{product.name}</TableCell>
-                    <TableCell align="left">{product.category?product.category:'-'}</TableCell>
-                    <TableCell align="left">${product.price }</TableCell>
-                  </TableRow>
-                </TableBody>
-              )
-            })}
-        </Table>
-      </TableContainer> */}
       <div>
         <TableContainer
           component={Paper}
           style={{
             borderRadius: '8px',
             boxShadow: '0 4px 10px rgba(0,0,0,0.06)',
-            display:'flex', justifyContent:'center', alignItems:'center'
+            display: 'flex', justifyContent: 'center', alignItems: 'center'
           }}
         >
           <Table
@@ -122,7 +96,7 @@ const Tables = () => {
             style={{
               minWidth: '650px',
               width: '98%',
-              marginTop:'20px',
+              marginTop: '20px',
               borderCollapse: 'separate',
               borderSpacing: '0',
             }}
